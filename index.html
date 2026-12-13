@@ -1,17 +1,495 @@
 <!doctype html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Telos Wealth</title>
-    <meta name="description" content="Investimentos e planejamento patrimonial para essa geracao e para as proximas." />
-    <link rel="icon" type="image/png" href="/telos-logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Syncopate:wght@400;700&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telos Wealth · Investimentos e planejamento patrimonial</title>
+  <meta name="description" content="Investimentos e planejamento patrimonial independentes, para famílias e empresários, para essa geração e para as próximas.">
+  <meta name="theme-color" content="#16241b">
+  <link rel="icon" type="image/png" href="/brand/favicon-96.png">
+  <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;500;700&display=swap">
+  <link rel="preload" as="image" href="/videos/hero-floresta.webp" media="(min-width: 40.0625rem), (orientation: landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="/videos/hero-floresta-v.webp" media="(max-width: 40rem) and (orientation: portrait)" fetchpriority="high">
+  <link rel="stylesheet" href="site/styles.css">
+</head>
+<body>
+<a class="skip" href="#conteudo-principal">Pular para o conteúdo</a>
+
+<header class="hero">
+  <figure class="hero__photo" data-slot="hero" data-alt="Foto própria da Telos: paisagem ou ambiente que represente longo prazo e família, horizontal, 2400px ou mais">
+    <video class="hero__video" data-hero-video poster="/videos/hero-floresta.webp" muted playsinline preload="none" aria-hidden="true"></video>
+  </figure>
+  <div class="hero__bar">
+    <nav class="nav" aria-label="Principal" data-nav>
+      <a class="nav__logo" href="/" aria-label="Telos Wealth, início"><img src="/brand/telos-logo-paper.webp" width="103" height="30" alt="Telos Wealth"></a>
+      <ul class="nav__links">
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#frentes">Frentes</a></li>
+        <li><a href="#time">Time</a></li>
+        <li><a href="#artigos">Artigos</a></li>
+      </ul>
+      <a class="btn btn--secondary btn--small" href="#contato">Agendar conversa</a>
+    </nav>
+  </div>
+  <div class="container hero__body">
+    <h1>Para essa geração e para as próximas.</h1>
+    <p class="lead hero__lead">Investimentos e planejamento patrimonial independentes, para famílias e empresários.</p>
+    <div class="actions">
+      <a class="btn btn--primary" href="#contato">Agendar conversa</a>
+      <a class="btn btn--secondary" href="#metodo">Conhecer o método</a>
+    </div>
+  </div>
+  <button class="hero__pausa" type="button" data-hero-pausa hidden>Pausar vídeo</button>
+</header>
+
+<main id="conteudo-principal">
+
+  <section id="metodo" class="sec sec--method band--cream" aria-labelledby="metodo-titulo">
+    <div class="container">
+      <div class="head">
+        <h2 id="metodo-titulo">Do retrato da família ao plano.</h2>
+        <p class="lead">Nosso trabalho é garantir tranquilidade com um planejamento patrimonial completo e independente.</p>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Família</h3>
+          <p>Entendemos onde a sua família está e onde ela quer chegar.</p>
+        </li>
+        <li>
+          <h3>Objetivos</h3>
+          <p>Construímos um plano que maximiza a conquista dos seus objetivos e resiste ao tempo.</p>
+        </li>
+        <li>
+          <h3>Vulnerabilidades</h3>
+          <p>Mapeamos o que pode comprometer o plano e resolvemos ao longo do tempo.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="frentes" class="sec band band--deep frentes-scroll" aria-labelledby="frentes-titulo">
+    <div class="frentes__track" data-pin-track>
+    <div class="frentes__pin">
+      <div class="ticks" data-ticks aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="container frentes">
+      <div class="frentes__fig" data-hairline-host="camadas"
+           data-labels='{"rest": "Role a página para percorrer as seis frentes.", "estrutura": "Estrutura familiar", "financeiro": "Planejamento financeiro", "objetivos": "Planejamento de objetivos", "ativos": "Gestão de ativos", "seguros": "Riscos e seguros", "tributário": "Tributário e sucessório"}'>
+        <div class="frentes__stage" data-stage role="img" aria-label="Seis placas empilhadas formam um só bloco, com a estrutura familiar no topo e o tributário e sucessório na base."></div>
+        <p class="frentes__read" data-read aria-hidden="true"></p>
+      </div>
+      <div class="frentes__text">
+        <h2 id="frentes-titulo">Seis frentes, um só plano.</h2>
+        <ol class="index" data-hairline-index="camadas">
+          <li><h3>Estrutura familiar</h3></li>
+          <li><h3>Planejamento financeiro</h3></li>
+          <li><h3>Planejamento de objetivos</h3></li>
+          <li><h3>Gestão de ativos</h3></li>
+          <li><h3>Riscos e seguros</h3></li>
+          <li><h3>Tributário e sucessório</h3></li>
+        </ol>
+      </div>
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band--cream">
+  <section id="curva" class="sec band curva" aria-labelledby="curva-titulo" data-curva>
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="curva-titulo">O patrimônio em três fases.</h2>
+        <p class="lead">Cada objetivo da família tem o seu momento. Planejamos o patrimônio fase a fase, da construção ao legado.</p>
+      </div>
+      <figure class="curva__fig">
+        <div class="curva__plot" role="img" aria-label="Curva ilustrativa do patrimônio ao longo do tempo. Ele cresce na acumulação, se estabiliza na manutenção e segue estável no usufruto até o legado, que continua na próxima geração. Os objetivos da família aparecem ao longo do caminho: faculdade dos filhos, viagem em família, liberdade financeira, viagens recorrentes, casa de campo, doações e legado.">
+          <span class="curva__eixo curva__eixo--y" aria-hidden="true">Patrimônio</span>
+          <div class="curva__area" data-curva-area>
+            <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+              <line class="curva__div" x1="380" y1="0" x2="380" y2="400"/>
+              <line class="curva__div" x1="640" y1="0" x2="640" y2="400"/>
+              <line class="curva__base" x1="0" y1="400" x2="1000" y2="400"/>
+              <g class="curva__traco" data-curva-traco>
+                <path class="curva__line" data-curva-path d="M0,359.7 L4,359.5 L8,359.3 L12,359 L16,358.8 L20,358.5 L24,358.3 L28,358 L32,357.7 L36,357.4 L40,357 L44,356.7 L48,356.3 L52,355.9 L56,355.5 L60,355.1 L64,354.6 L68,354.1 L72,353.6 L76,353 L80,352.5 L84,351.9 L88,351.2 L92,350.6 L96,349.9 L100,349.1 L104,348.3 L108,347.5 L112,346.7 L116,345.7 L120,344.8 L124,343.8 L128,342.7 L132,341.6 L136,340.5 L140,339.3 L144,338.8 L148,339.5 L152,340.9 L156,342.3 L160,343.2 L164,343.1 L168,341.7 L172,339.9 L176,338.1 L180,336.2 L184,334.3 L188,332.3 L192,330.1 L196,328 L200,325.7 L204,323.3 L208,320.9 L212,318.4 L216,315.8 L220,313.1 L224,310.4 L228,307.5 L232,304.6 L236,301.6 L240,298.6 L244,295.4 L248,292.2 L252,289 L256,285.6 L260,282.2 L264,278.8 L268,275.3 L272,271.9 L276,269.2 L280,266.9 L284,264.9 L288,262.8 L292,260.3 L296,257.1 L300,253.4 L304,249.7 L308,246 L312,242.3 L316,238.6 L320,235 L324,231.4 L328,227.8 L332,224.2 L336,220.7 L340,217.3 L344,213.9 L348,210.6 L352,207.3 L356,204.1 L360,200.9 L364,197.9 L368,194.9 L372,192 L376,189.1 L380,186.4 L384,183.7 L388,181.1 L392,178.5 L396,176.1 L400,173.7 L404,171.5 L408,169.3 L412,167.1 L416,165.1 L420,163.1 L424,161.2 L428,159.4 L432,157.7 L436,156 L440,154.4 L444,152.8 L448,151.4 L452,149.9 L456,148.6 L460,147.3 L464,146 L468,144.9 L472,143.7 L476,142.6 L480,141.6 L484,140.6 L488,139.6 L492,138.7 L496,137.9 L500,137 L504,136.2 L508,135.5 L512,134.7 L516,134 L520,133.4 L524,132.7 L528,132.1 L532,131.5 L536,130.9 L540,130.4 L544,129.8 L548,129.3 L552,128.8 L556,128.3 L560,127.8 L564,127.4 L568,126.9 L572,126.5 L576,126 L580,125.6 L584,125.2 L588,124.8 L592,124.4 L596,124 L600,123.6 L604,123.2 L608,122.8 L612,122.4 L616,122 L620,121.6 L624,121.1 L628,120.7 L632,120.3 L636,119.9 L640,119.5 L644,119.1 L648,118.7 L652,118.2 L656,117.8 L660,117.4 L664,116.9 L668,116.5 L672,116 L676,115.6 L680,115.1 L684,114.7 L688,114.2 L692,113.9 L696,114.7 L700,116.3 L704,118.3 L708,120.1 L712,121.4 L716,121.5 L720,121 L724,120.5 L728,120 L732,119.5 L736,118.9 L740,118.4 L744,117.9 L748,117.3 L752,116.8 L756,116.2 L760,115.7 L764,116 L768,117.8 L772,120.4 L776,123.1 L780,125.3 L784,126.5 L788,126.1 L792,125.6 L796,125 L800,124.4 L804,123.8 L808,123.2 L812,122.7 L816,122.1 L820,121.5 L824,120.9 L828,120.3 L832,119.9 L836,120.6 L840,122.1 L844,124 L848,125.7 L852,126.9 L856,127 L860,126.4 L864,125.8 L868,125.2 L872,124.6 L876,124 L880,123.4 L884,122.8 L888,122.2 L892,121.6 L896,121 L900,120.4"/>
+                <path class="curva__next" data-curva-path d="M900,120.4 L1000,115.4"/>
+              </g>
+            </svg>
+            <span class="curva__marco curva__marco--esq" data-x="140" style="--x: 14.0%; --y: 84.83%"><span>Faculdade dos filhos</span></span>
+            <span class="curva__marco curva__marco--esq" data-x="270" style="--x: 27.0%; --y: 68.38%"><span>Viagem em família</span></span>
+            <span class="curva__marco curva__marco--baixo curva__marco--chave" data-x="500" style="--x: 50.0%; --y: 34.25%"><span>Liberdade financeira</span></span>
+            <span class="curva__marco" data-x="690" style="--x: 69.0%; --y: 28.48%"><span>Viagens recorrentes</span></span>
+            <span class="curva__marco curva__marco--baixo curva__marco--esq" data-x="760" style="--x: 76.0%; --y: 28.93%"><span>Casa de campo</span></span>
+            <span class="curva__marco" data-x="830" style="--x: 83.0%; --y: 30.00%"><span>Doações</span></span>
+            <span class="curva__marco curva__marco--fim curva__marco--chave" data-x="900" style="--x: 90.0%; --y: 30.10%"><span>Legado</span></span>
+            <p class="curva__legenda" data-curva-legenda aria-hidden="true"></p>
+            <span class="curva__ponto" data-curva-ponto aria-hidden="true"></span>
+          </div>
+          <span class="curva__eixo curva__eixo--x" aria-hidden="true">Tempo</span>
+        </div>
+        <ol class="curva__fases">
+          <li data-x="0"><h3>Acumulação</h3><p>Construir patrimônio com disciplina, guiado pelos objetivos da família.</p></li>
+          <li data-x="380"><h3>Manutenção</h3><p>Proteger o que foi construído e ajustar o plano às mudanças da vida.</p></li>
+          <li data-x="640"><h3>Usufruto</h3><p>Viver do patrimônio com tranquilidade e preparar o legado.</p></li>
+        </ol>
+        <figcaption class="curva__aviso">[aviso obrigatório da curva patrimonial]</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="vulnerabilidades" class="sec band" aria-labelledby="mapa-titulo">
+    <div class="container mapa">
+      <div class="head head--split">
+        <h2 id="mapa-titulo">O que pode comprometer o plano.</h2>
+        <p class="lead">Mapeamos as vulnerabilidades patrimoniais que podem comprometer o plano e as resolvemos ao longo do tempo.</p>
+      </div>
+      <div class="matriz" data-matriz>
+        <figure class="matriz__fig">
+          <div class="matriz__eixo matriz__eixo--y" aria-hidden="true"><span>Alto</span><span class="matriz__eixo-nome">Impacto</span><span>Baixo</span></div>
+          <div class="matriz__plot" role="img" aria-label="Matriz ilustrativa de impacto por esforço, com os quadrantes Prioridade, Agir, Agir e Não prioritário, e seis vulnerabilidades patrimoniais posicionadas como exemplo.">
+            <div class="matriz__quad matriz__quad--prioridade"><span>Prioridade</span></div>
+            <div class="matriz__quad"><span>Agir</span></div>
+            <div class="matriz__quad"><span>Agir</span></div>
+            <div class="matriz__quad"><span>Não prioritário</span></div>
+            <ol class="matriz__pontos" aria-hidden="true">
+              <li class="ponto" data-n="1" style="--x: 0.36; --y: 0.16">1</li>
+              <li class="ponto" data-n="2" style="--x: 0.22; --y: 0.58">2</li>
+              <li class="ponto" data-n="3" style="--x: 0.86; --y: 0.33">3</li>
+              <li class="ponto" data-n="4" style="--x: 0.13; --y: 0.38">4</li>
+              <li class="ponto" data-n="5" style="--x: 0.62; --y: 0.1">5</li>
+              <li class="ponto" data-n="6" style="--x: 0.41; --y: 0.83">6</li>
+            </ol>
+          </div>
+          <div class="matriz__eixo matriz__eixo--x" aria-hidden="true"><span>Baixo</span><span class="matriz__eixo-nome">Esforço</span><span>Alto</span></div>
+          <figcaption class="note">Exemplo ilustrativo. Cada família recebe o próprio mapa.</figcaption>
+        </figure>
+        <ol class="matriz__legenda">
+          <li data-n="1" tabindex="0"><span class="matriz__n" aria-hidden="true">1</span><span class="matriz__nome">Concentração no Brasil</span></li>
+          <li data-n="2" tabindex="0"><span class="matriz__n" aria-hidden="true">2</span><span class="matriz__nome">Sucessão não organizada</span></li>
+          <li data-n="3" tabindex="0"><span class="matriz__n" aria-hidden="true">3</span><span class="matriz__nome">Capital acumulado insuficiente para a renda</span></li>
+          <li data-n="4" tabindex="0"><span class="matriz__n" aria-hidden="true">4</span><span class="matriz__nome">Ineficiência tributária na renda</span></li>
+          <li data-n="5" tabindex="0"><span class="matriz__n" aria-hidden="true">5</span><span class="matriz__nome">Iliquidez patrimonial</span></li>
+          <li data-n="6" tabindex="0"><span class="matriz__n" aria-hidden="true">6</span><span class="matriz__nome">Carteira sem relação com os objetivos da família</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="plano" class="sec band plano" aria-labelledby="plano-titulo" data-plano>
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="plano-titulo">Tudo isso vira um plano escrito.</h2>
+        <p class="lead">Um documento só da sua família, com a data da próxima revisão já combinada.</p>
+      </div>
+      <div class="plano__corpo">
+        <ol class="plano__indice">
+          <li>Quem está nessa jornada</li>
+          <li>Estruturas e fluxos de renda</li>
+          <li>Sua disposição ao risco</li>
+          <li>O retrato do seu patrimônio hoje</li>
+          <li>Seus objetivos</li>
+          <li>Um olhar especial para a sua liberdade financeira</li>
+          <li>O que a sua realidade permite</li>
+          <li>Proteção e seguros</li>
+          <li>Planejamento sucessório</li>
+          <li>Vulnerabilidades</li>
+          <li>Conclusão</li>
+        </ol>
+        <figure class="plano__fig">
+          <div class="plano__mesa" role="img" aria-label="Três páginas ilustrativas de um plano da Telos: a capa, a página dos objetivos com a curva do patrimônio e a página das vulnerabilidades com a matriz.">
+            <div class="plano__pilha" aria-hidden="true">
+              <div class="folha" style="--i: 2">
+                <span class="folha__num">10</span><span class="folha__titulo">Vulnerabilidades</span>
+                <span class="folha__matriz"><span style="--x: 0.36; --y: 0.16"></span><span style="--x: 0.22; --y: 0.58"></span><span style="--x: 0.86; --y: 0.33"></span><span style="--x: 0.13; --y: 0.38"></span><span style="--x: 0.62; --y: 0.1"></span><span style="--x: 0.41; --y: 0.83"></span></span>
+                <span class="folha__linhas"><span style="--w: 92%"></span><span style="--w: 84%"></span><span style="--w: 88%"></span><span style="--w: 60%"></span></span>
+              </div>
+              <div class="folha" style="--i: 1">
+                <span class="folha__num">5</span><span class="folha__titulo">Seus objetivos</span>
+                <span class="folha__linhas"><span style="--w: 90%"></span><span style="--w: 86%"></span><span style="--w: 70%"></span></span>
+                <svg class="folha__curva" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0,56 C14,55 22,50 32,40 S48,20 60,17 S82,15 100,13"/></svg>
+                <span class="folha__linhas"><span style="--w: 88%"></span><span style="--w: 94%"></span><span style="--w: 52%"></span></span>
+              </div>
+              <div class="folha folha--capa" style="--i: 0">
+                <span class="folha__marca">Telos Wealth</span>
+                <span class="folha__capa-titulo">Plano Financeiro</span>
+                <span class="folha__capa-nota">Exemplo ilustrativo</span>
+                <span class="folha__capa-rodape">Revisão combinada para daqui a um ano</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="note">Exemplo ilustrativo. Os capítulos são os do plano que a família recebe.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section id="pilares" class="hslide" data-hslide aria-labelledby="pilares-titulo">
+    <div class="hslide__pin">
+      <div class="ticks" data-ticks aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="container">
+        <h2 id="pilares-titulo">O que guia cada decisão.</h2>
+      </div>
+      <div class="container hslide__viewport">
+        <ol class="hslide__track">
+          <li class="pilar">
+            <span class="pilar__n" aria-hidden="true">I</span>
+            <div><h3>Transparência</h3><p>Você sabe exatamente o que fazemos, por que fazemos e quanto custa. Sem letras miúdas, sem remunerações ocultas, sem conflitos disfarçados de recomendação.</p></div>
+          </li>
+          <li class="pilar">
+            <span class="pilar__n" aria-hidden="true">II</span>
+            <div><h3>Independência</h3><p>Sem vínculo com produtos, plataformas ou instituições. Livres para recomendar o que é certo para você.</p></div>
+          </li>
+          <li class="pilar">
+            <span class="pilar__n" aria-hidden="true">III</span>
+            <div><h3>Imparcialidade</h3><p>Cada decisão é tomada com base nos seus objetivos, no seu perfil e no seu momento de vida. Nunca no que nos beneficia. O produto certo é consequência do plano, nunca o ponto de partida.</p></div>
+          </li>
+          <li class="pilar">
+            <span class="pilar__n" aria-hidden="true">IV</span>
+            <div><h3>Confidencialidade</h3><p>As informações que você compartilha conosco ficam restritas à nossa relação.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="band--cream">
+  <section id="time" class="sec band" aria-labelledby="time-titulo">
+    <div class="container">
+      <div class="head">
+        <h2 id="time-titulo">Quem cuida do seu patrimônio.</h2>
+      </div>
+      <div class="team">
+        <ul class="team__col">
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/gabriel.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Gabriel Almendra<span class="person__cert">, CFP®</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Sócio-fundador</p>
+                <p>Com quase 15 anos de experiência no mercado financeiro, Gabriel Almendra é Planejador Financeiro CFP®, formado em Administração de Empresas e CFA Level III Candidate. Ao longo de sua trajetória, construiu sua carreira em algumas das principais instituições financeiras do país, incluindo Banco Santander, Itaú Unibanco e Warren Investimentos, onde liderou o segmento Wealth em São Paulo.</p>
+                <a href="https://www.linkedin.com/in/gabriel-almendra-cfp%C2%AE-a66798132/" rel="noopener" target="_blank">LinkedIn de Gabriel</a>
+              </div>
+            </details>
+          </li>
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/ian.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Ian Moro<span class="person__cert">, CFP®</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Sócio-fundador</p>
+                <p>Engenheiro Civil pelo Instituto Mauá de Tecnologia, Ian traz para a gestão patrimonial um olhar estruturado e analítico. Com quase 10 anos de experiência no mercado financeiro, construiu sua trajetória em instituições como Magnetis, onde foi sócio e liderou a área de aquisição de clientes e parcerias, BTG Pactual e Warren Investimentos, sempre com foco no segmento de Wealth Management. Sócio-fundador e um dos administradores da Telos Wealth.</p>
+                <a href="https://br.linkedin.com/in/ianmoro" rel="noopener" target="_blank">LinkedIn de Ian</a>
+              </div>
+            </details>
+          </li>
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/lucas.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Lucas Taxweiler<span class="person__cert">, CFP®</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Sócio-fundador</p>
+                <p>Engenheiro Civil pelo Instituto Mauá de Tecnologia. Com quase 10 anos de experiência no mercado financeiro, construiu sua trajetória em instituições como Magnetis, onde foi sócio e liderou a área de wealth e relacionamento com os clientes, BTG Pactual e Warren Investimentos, onde também liderou o segmento Wealth da empresa. Sócio-fundador e um dos administradores da Telos Wealth.</p>
+                <a href="https://www.linkedin.com/in/lucas-taxweiler-cfp%C2%AE-b648a911a/" rel="noopener" target="_blank">LinkedIn de Lucas</a>
+              </div>
+            </details>
+          </li>
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/fernando.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Fernando Cieninga<span class="person__cert">, CFP®</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Senior Partner e Banker</p>
+                <p>Com quase 10 anos de experiência no mercado financeiro, Fernando Cieninga é Planejador Financeiro CFP® e formado em Administração. Atuou em instituições como Itaú e Warren, desenvolvendo experiência em planejamento financeiro, gestão patrimonial e acompanhamento de famílias e empresários em decisões financeiras relevantes. Antes do mercado financeiro, foi atleta de voleibol de alto rendimento, experiência que moldou sua visão sobre disciplina, planejamento e execução de longo prazo.</p>
+                <a href="https://br.linkedin.com/in/fernando-cieninga-cfp%C2%AE-98a821ab" rel="noopener" target="_blank">LinkedIn de Fernando</a>
+              </div>
+            </details>
+          </li>
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/alexandra.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Alexandra Bokel</span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Desenvolvimento de Negócios</p>
+                <p>[mini-bio de Alexandra Bokel]</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+        <ul class="team__col">
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/rodrigo.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Rodrigo Albuquerque<span class="person__cert">, CFP®</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Senior Partner e Banker</p>
+                <p>Engenheiro mecânico de formação, com MBA em Finanças pelo IBMEC. Possui 10 anos de experiência no mercado financeiro, com passagens por renomados Multi Family Offices, como Turim e TNA, além da Warren Investimentos.</p>
+                <a href="https://www.linkedin.com/in/rodrigo-albuquerque-cfp%C2%AE-41a1ba90/" rel="noopener" target="_blank">LinkedIn de Rodrigo</a>
+              </div>
+            </details>
+          </li>
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/renato.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Renato Andrade<span class="person__cert">, CFP®</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Senior Partner e Banker</p>
+                <p>Com mais de 15 anos de experiência no mercado financeiro, Renato Andrade é Planejador Financeiro CFP® e Especialista em Investimentos certificado pela ANBIMA (CEA). Ao longo de sua trajetória, atuou em instituições como Itaú, Magnetis, BTG Pactual e Warren, desenvolvendo experiência em planejamento financeiro, gestão patrimonial e construção de estratégias de investimento para pessoas e famílias.</p>
+                <a href="https://br.linkedin.com/in/renatoandradejunior" rel="noopener" target="_blank">LinkedIn de Renato</a>
+              </div>
+            </details>
+          </li>
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/higo.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Higo Hideki<span class="person__cert">, CEA</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Senior Partner e Daily Banker</p>
+                <p>Com background em Exatas e formação multidisciplinar em Ciência e Tecnologia pela UFABC, Higo traz um perfil altamente analítico para a área de Wealth Management. É Especialista em Investimentos Anbima e acumula forte experiência no mercado financeiro. Atuando diretamente no relacionamento e na estratégia para clientes de alta renda, possui passagens como Daily Banker por grandes instituições como Itaú, Magnetis, BTG Pactual e Warren.</p>
+                <a href="https://br.linkedin.com/in/higohideki" rel="noopener" target="_blank">LinkedIn de Higo</a>
+              </div>
+            </details>
+          </li>
+          <li class="person">
+            <details>
+              <summary>
+                <img class="person__photo" src="/team/esther.jpg" width="320" height="320" alt="" loading="lazy" decoding="async">
+                <span class="person__name">Esther Oliveira<span class="person__cert">, CEA</span></span>
+                <span class="person__more" aria-hidden="true"></span>
+              </summary>
+              <div class="person__bio">
+                <p class="person__cargo">Daily Banker</p>
+                <p>[mini-bio de Esther Oliveira]</p>
+              </div>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="artigos" class="sec" aria-labelledby="artigos-titulo">
+    <div class="container artigos">
+      <h2 id="artigos-titulo">Perspectivas sobre patrimônio e planejamento.</h2>
+      <ol class="articles">
+        <li><a href="/docs/artigo-1.pdf" target="_blank" rel="noopener"><span class="articles__title">Investir o máximo o quanto antes</span><span class="articles__meta">PDF</span></a></li>
+        <li><a href="/docs/artigo-2.pdf" target="_blank" rel="noopener"><span class="articles__title">O custo invisível de um modelo interesseiro</span><span class="articles__meta">PDF</span></a></li>
+      </ol>
+    </div>
+  </section>
+  </div>
+
+  <section id="contato" class="convite" aria-labelledby="convite-titulo" data-convite>
+    <div class="convite__card" aria-hidden="true"></div>
+    <div class="container convite__inner">
+      <div class="convite__texto">
+        <h2 id="convite-titulo" class="convite__title" data-convite-words>Entre em contato com o nosso time.</h2>
+        <p class="convite__lead" data-convite-piece="0.74">Conte um pouco sobre você e retornamos o contato.</p>
+        <p class="convite__mail" data-convite-piece="0.72">Se preferir, escreva para <a href="mailto:contato@teloswealth.com.br">contato@teloswealth.com.br</a></p>
+      </div>
+      <form class="pedido" action="/api/contato" method="post" novalidate data-pedido data-convite-piece="0.756 0.244">
+        <div class="pedido__campos">
+          <p class="campo campo--largo"><label for="pedido-nome">Nome completo</label><input id="pedido-nome" name="nome" autocomplete="name" required maxlength="120"><span class="campo__erro" id="pedido-nome-erro"></span></p>
+          <p class="campo"><label for="pedido-email">E-mail</label><input id="pedido-email" name="email" type="email" autocomplete="email" required maxlength="200"><span class="campo__erro" id="pedido-email-erro"></span></p>
+          <p class="campo"><label for="pedido-telefone">Telefone com DDD</label><input id="pedido-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40"><span class="campo__erro" id="pedido-telefone-erro"></span></p>
+          <fieldset class="campo campo--faixas" aria-describedby="pedido-faixa-erro">
+            <legend>Patrimônio financeiro aproximado</legend>
+            <div class="faixas">
+              <label class="faixa"><input type="radio" name="faixa" value="Até 500 mil" required><span>Até 500 mil</span></label>
+              <label class="faixa"><input type="radio" name="faixa" value="500 mil a 1 milhão" required><span>500 mil a 1 milhão</span></label>
+              <label class="faixa"><input type="radio" name="faixa" value="1 a 5 milhões" required><span>1 a 5 milhões</span></label>
+              <label class="faixa"><input type="radio" name="faixa" value="5 a 10 milhões" required><span>5 a 10 milhões</span></label>
+              <label class="faixa"><input type="radio" name="faixa" value="10 a 20 milhões" required><span>10 a 20 milhões</span></label>
+              <label class="faixa"><input type="radio" name="faixa" value="Acima de 20 milhões" required><span>Acima de 20 milhões</span></label>
+            </div>
+            <span class="campo__erro" id="pedido-faixa-erro"></span>
+          </fieldset>
+          <p class="campo campo--largo"><label for="pedido-mensagem">Como podemos ajudar? <span class="campo__opcional">Opcional</span></label><textarea id="pedido-mensagem" name="mensagem" rows="3" maxlength="2000"></textarea></p>
+          <p class="campo campo--isca" aria-hidden="true"><label for="pedido-site">Deixe em branco</label><input id="pedido-site" name="site" tabindex="-1" autocomplete="off"></p>
+          <p class="campo campo--largo campo--aceite"><label class="aceite"><input name="consentimento" type="checkbox" value="sim" required aria-describedby="pedido-consentimento-erro"><span>Concordo em ser contatado pela Telos Wealth sobre este pedido.</span></label><span class="campo__erro" id="pedido-consentimento-erro"></span></p>
+        </div>
+        <div class="pedido__envio">
+          <button class="btn btn--primary" type="submit">Solicitar contato</button>
+          <p class="pedido__status" role="status" aria-live="polite" data-pedido-status></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__marca">
+        <img src="/brand/telos-logo-paper.webp" width="206" height="60" alt="Telos Wealth" loading="lazy">
+        <p class="footer__sobre">Consultoria independente de investimentos e planejamento patrimonial para famílias, indivíduos e empresas, registrada na CVM.</p>
+        <div>
+          <h2 class="footer__head">Onde estamos</h2>
+          <p>São Paulo, Rio de Janeiro e Curitiba</p>
+        </div>
+      </div>
+      <div class="footer__docs">
+        <h2 class="footer__head">Documentos regulatórios</h2>
+        <ul class="footer__links">
+          <li><a href="/docs/TELOS%20WEALTH%20-%20C%C3%93DIGO%20DE%20%C3%89TICA%20E%20CONDUTA.pdf" target="_blank" rel="noopener">Código de Ética e Conduta</a></li>
+          <li><a href="/docs/TELOS%20WEALTH%20-%20FORMUL%C3%81RIO%20DE%20REFER%C3%8ANCIA%20ANEXO%20-%20E%20-%20Clicksign.pdf" target="_blank" rel="noopener">Formulário de Referência, Anexo E</a></li>
+          <li><a href="/docs/TELOS%20WEALTH%20-%20MANUAL%20DE%20COMPLIANCE.pdf" target="_blank" rel="noopener">Manual de Compliance</a></li>
+          <li><a href="/docs/TELOS%20WEALTH%20-%20POL%C3%8DTICA%20DE%20INVESTIMENTOS%20PESSOAIS.pdf" target="_blank" rel="noopener">Política de Investimentos Pessoais</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__avisos">
+      <p>A Telos não é banco e não guarda recursos. Seu dinheiro fica nas instituições escolhidas por você.</p>
+      <p>Investimentos envolvem riscos. Rentabilidade passada não garante resultado futuro.</p>
+    </div>
+    <ul class="footer__empresa">
+      <li>Telos Wealth Consultoria de Investimentos Ltda.</li>
+      <li>CNPJ 65.728.125/0001-88</li>
+      <li>Registrada na CVM como consultoria de valores mobiliários</li>
+    </ul>
+    <div class="footer__legal">
+      <ul class="footer__redes">
+        <li><a href="https://www.linkedin.com/company/telos-wealth/posts/" rel="noopener" target="_blank">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/telos.wealth/" rel="noopener" target="_blank">Instagram</a></li>
+      </ul>
+      <p>© 2026 Telos Wealth</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/site/matriz.js"></script>
+<script type="module" src="/site/rolagem.js"></script>
+<script type="module" src="/site/contato.js"></script>
+<script src="/hairline/kernel.js"></script>
+<script src="/hairline/host.js"></script>
+<script src="/hairline/camadas.js"></script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
 </html>
