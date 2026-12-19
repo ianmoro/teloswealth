@@ -16,6 +16,7 @@ const fakeRes = () => {
 const req = (body, tipo = 'application/json') => ({ method: 'POST', headers: { 'content-type': tipo }, body });
 
 test('aceita um pedido completo', () => assert.ok(validar(ok).dados));
+test('faixa nova vale e as antigas abaixo de 1 milhão não', () => { assert.ok(validar({ ...ok, faixa: 'Até 1 milhão' }).dados); assert.ok(validar({ ...ok, faixa: 'Até 500 mil' }).erros.faixa); });
 test('recusa campos faltando', () => {
   const { erros } = validar({ ...ok, email: 'x', telefone: '123', faixa: 'Abaixo de 500 mil', consentimento: false, nome: '' });
   assert.deepEqual(Object.keys(erros).sort(), ['consentimento', 'email', 'faixa', 'nome', 'telefone']);

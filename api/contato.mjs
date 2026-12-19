@@ -3,7 +3,7 @@
 // CONTATO_PARA (opcional, padrão contato@teloswealth.com.br).
 import nodemailer from 'nodemailer';
 
-export const FAIXAS = ['Até 500 mil', '500 mil a 1 milhão', '1 a 5 milhões', '5 a 10 milhões', '10 a 20 milhões', 'Acima de 20 milhões'];
+export const FAIXAS = ['Até 1 milhão', '1 a 5 milhões', '5 a 10 milhões', '10 a 20 milhões', 'Acima de 20 milhões'];
 
 const linha = (v, max) => String(v ?? '').replace(/[\r\n\t]+/g, ' ').trim().slice(0, max);
 

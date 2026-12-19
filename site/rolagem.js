@@ -64,24 +64,35 @@ if (video && pausa) {
   }
 }
 
-// Menu: transparente sobre a foto; vira vidro fosco quando o texto do hero chega à barra, para os dois nunca se misturarem. Some enquanto a pessoa
-// rola para baixo e volta em qualquer rolagem para cima (comportamento medido em telos.levver.ai).
+// Menu (medido em decade.com): cartão centralizado no topo, transparente sobre a foto e de vidro fosco quando o texto do hero chega
+// a ele. Lendo para baixo, fecha numa pílula só com o T e o botão; qualquer rolagem para cima, ou o foco do teclado, abre de novo.
+// O CSS anima um único número (--nav-k); aqui só medimos quanto cada lado anda e quanto dos links fica escondido.
 const nav = document.querySelector("[data-nav]");
 const hero = document.querySelector(".hero");
 const heroText = document.querySelector(".hero__body");
-if (nav && hero && heroText) {
-  let lastY = scrollY;
+if (nav && heroText) {
+  const logo = nav.querySelector(".nav__logo"), links = nav.querySelector(".nav__links"), cta = nav.querySelector(":scope > .btn");
+  const mede = () => {
+    const gap = parseFloat(getComputedStyle(nav).columnGap) || 0;
+    const pad = parseFloat(getComputedStyle(nav).paddingLeft) + parseFloat(getComputedStyle(nav).paddingRight);
+    const fechada = pad + logo.offsetWidth + gap + cta.offsetWidth;
+    nav.style.setProperty("--nav-d", `${Math.max(0, (nav.offsetWidth - fechada) / 2)}px`);
+    if (links.offsetWidth) nav.style.setProperty("--nav-lo", `${links.offsetLeft + links.offsetWidth - (cta.offsetLeft - gap)}px`);
+  };
+  mede();
+  addEventListener("resize", mede);
+  document.fonts?.ready.then(mede);
+  // Como na Decade, fecha logo no começo da descida, mas só reabre depois de uns 200 px de subida (pequenos recuos não abrem).
+  let lastY = scrollY, fundo = scrollY;
   jobs.push(() => {
     const y = scrollY;
-    const heroEnd = hero.offsetTop + hero.offsetHeight - nav.offsetHeight;
     nav.classList.toggle("is-glass", heroText.getBoundingClientRect().top < nav.offsetHeight + 8);
-    if (Math.abs(y - lastY) > 4) {
-      const away = y > lastY && y > heroEnd && !nav.contains(document.activeElement);
-      nav.classList.toggle("is-away", away);
-      lastY = y;
-    }
+    if (y < 40) nav.classList.remove("is-pill");
+    else if (y > lastY + 4) { fundo = y; if (!nav.contains(document.activeElement)) nav.classList.add("is-pill"); }
+    else if (y < lastY - 4 && fundo - y >= 200) nav.classList.remove("is-pill");
+    if (Math.abs(y - lastY) > 4 || y < 40) lastY = y;
   });
-  nav.addEventListener("focusin", () => nav.classList.remove("is-away"));
+  nav.addEventListener("focusin", () => nav.classList.remove("is-pill"));
 }
 
 // Hero: entra em tela cheia, de cantos retos; os cantos de baixo se arredondam enquanto a pessoa rola e a página aparece por baixo.
