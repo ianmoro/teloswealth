@@ -83,16 +83,25 @@ if (nav && heroText) {
   addEventListener("resize", mede);
   document.fonts?.ready.then(mede);
   // Como na Decade, fecha logo no começo da descida, mas só reabre depois de uns 200 px de subida (pequenos recuos não abrem).
-  let lastY = scrollY, fundo = scrollY;
+  // Depois de fechar em pílula, ela some (1,2 s, tempo de a pílula terminar de fechar); volta ao subir ou após 10 s sem rolar.
+  let lastY = scrollY, fundo = scrollY, sai = 0, volta = 0;
+  const mostra = () => { clearTimeout(sai); sai = 0; nav.classList.remove("is-away"); };
   jobs.push(() => {
     const y = scrollY;
     nav.classList.toggle("is-glass", heroText.getBoundingClientRect().top < nav.offsetHeight + 8);
-    if (y < 40) nav.classList.remove("is-pill");
-    else if (y > lastY + 4) { fundo = y; if (!nav.contains(document.activeElement)) nav.classList.add("is-pill"); }
-    else if (y < lastY - 4 && fundo - y >= 200) nav.classList.remove("is-pill");
+    clearTimeout(volta);
+    volta = setTimeout(mostra, 10000);
+    if (y < 40) { nav.classList.remove("is-pill"); mostra(); }
+    else if (y > lastY + 4) {
+      fundo = y;
+      if (!nav.contains(document.activeElement)) {
+        nav.classList.add("is-pill");
+        if (!sai && !nav.classList.contains("is-away")) sai = setTimeout(() => { sai = 0; nav.classList.add("is-away"); }, 1200);
+      }
+    } else if (y < lastY - 4) { mostra(); if (fundo - y >= 200) nav.classList.remove("is-pill"); }
     if (Math.abs(y - lastY) > 4 || y < 40) lastY = y;
   });
-  nav.addEventListener("focusin", () => nav.classList.remove("is-pill"));
+  nav.addEventListener("focusin", () => { nav.classList.remove("is-pill"); mostra(); });
 }
 
 // Hero: entra em tela cheia, de cantos retos; os cantos de baixo se arredondam enquanto a pessoa rola e a página aparece por baixo.
