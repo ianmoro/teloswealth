@@ -293,8 +293,12 @@
     <div class="container">
       <div class="head">
         <h2 id="time-titulo">Quem cuida do seu patrimônio.</h2>
+        <div class="team__setas" data-team-setas>
+          <button class="team__seta team__seta--ant" type="button" data-dir="-1" aria-label="Pessoas anteriores" aria-controls="time-lista"></button>
+          <button class="team__seta" type="button" data-dir="1" aria-label="Próximas pessoas" aria-controls="time-lista"></button>
+        </div>
       </div>
-      <div class="team">
+      <div class="team team--carrossel" id="time-lista" data-team>
         <ul class="team__col">
           <li class="person">
             <details>
@@ -433,7 +437,7 @@
     <div class="container artigos">
       <h2 id="artigos-titulo">Artigos e conteúdos.</h2>
       <ol class="articles">
-        <li><a href="/docs/artigo-1.pdf" target="_blank" rel="noopener"><span class="articles__title">Investir o máximo o quanto antes</span><span class="articles__meta">PDF</span></a></li>
+        <li><a href="/docs/artigo-1.pdf" target="_blank" rel="noopener"><span class="articles__title">Rico no asilo, pobre em memórias: o risco de investir tudo o quanto antes</span><span class="articles__meta">PDF</span></a></li>
         <li><a href="/docs/artigo-2.pdf" target="_blank" rel="noopener"><span class="articles__title">O custo invisível de um modelo interesseiro</span><span class="articles__meta">PDF</span></a></li>
       </ol>
     </div>
@@ -519,6 +523,7 @@
 </footer>
 
 <script type="module" src="/site/matriz.js"></script>
+<script type="module" src="/site/time.js"></script>
 <script type="module" src="/site/rolagem.js"></script>
 <script type="module" src="/site/contato.js"></script>
 <script src="/hairline/kernel.js"></script>
