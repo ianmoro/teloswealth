@@ -14,7 +14,7 @@ if (lista && setas) {
     setas.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      // anda uma tela inteira: três cards no computador, um no celular
+      // anda uma tela inteira: quatro cards no computador, um no celular
       const card = lista.querySelector(".person");
       const passo = card.offsetWidth + parseFloat(getComputedStyle(lista).columnGap || 0);
       const porTela = Math.max(1, Math.round((lista.clientWidth + passo - card.offsetWidth) / passo));
