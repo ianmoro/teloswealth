@@ -15,7 +15,7 @@
       "permanent": false
     },
     {
-      "source": "/artigos",
+      "source": "/artigos(/?)",
       "destination": "/#artigos",
       "permanent": false
     }
