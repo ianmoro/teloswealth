@@ -8,6 +8,16 @@
       "source": "/cco",
       "destination": "/cco/",
       "permanent": false
+    },
+    {
+      "source": "/link",
+      "destination": "/links",
+      "permanent": false
+    },
+    {
+      "source": "/artigos",
+      "destination": "/#artigos",
+      "permanent": false
     }
   ],
   "rewrites": [
