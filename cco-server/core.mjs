@@ -4,8 +4,8 @@
 // 3. Devolve as linhas no mesmo formato de colunas da consulta SQL do Notion,
 //    para a página rodar as mesmas consultas do painel.
 
-const NOTION_API = 'https://api.notion.com/v1';
-const NOTION_VERSION = '2025-09-03';
+export const NOTION_API = 'https://api.notion.com/v1';
+export const NOTION_VERSION = '2025-09-03';
 
 // Bases centrais do Telos CRM (data sources do Notion)
 export const SOURCES = {

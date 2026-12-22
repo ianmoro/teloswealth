@@ -1,6 +1,7 @@
 // npm test · confere a validação e o envio do formulário de contato, sem mandar e-mail de verdade.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { validar, processar } from '../api/contato.mjs';
 
 const ok = { nome: 'Maria Teste', email: 'maria@exemplo.com', telefone: '(11) 98765-4321', faixa: '1 a 5 milhões', mensagem: 'Oi', consentimento: true };
@@ -50,4 +51,35 @@ test('sem senha configurada responde 503', async () => {
   const res = fakeRes();
   await processar(req(ok), res);
   assert.equal(res.code, 503);
+});
+
+const notion = (ok, pedidos = []) => async (url, o) => (pedidos.push({ url, corpo: JSON.parse(o.body) }), { ok, status: ok ? 200 : 403, json: async () => ({ url: 'https://notion/negocio' }) });
+const comToken = async (fn) => { process.env.NOTION_TOKEN = 'teste'; try { await fn(); } finally { delete process.env.NOTION_TOKEN; } };
+
+test('cria o negócio no Notion e põe o link no e-mail', () => comToken(async () => {
+  const pedidos = [], enviados = [], res = fakeRes();
+  await processar(req(ok), res, { sendMail: async (m) => enviados.push(m) }, notion(true, pedidos));
+  assert.equal(res.code, 200);
+  assert.match(pedidos[0].url, /\/v1\/pages$/);
+  assert.equal(pedidos[0].corpo.properties['Negócio'].title[0].text.content, 'Site - Maria Teste (1 a 5 milhões)');
+  assert.equal(pedidos[0].corpo.properties.Valor.number, 3_000_000);
+  assert.match(JSON.stringify(pedidos[0].corpo.children), /maria@exemplo.com.*98765-4321.*1 a 5 milhões.*Contexto: Oi/);
+  assert.match(enviados[0].text, /https:\/\/notion\/negocio/);
+}));
+test('Notion fora do ar: o e-mail sai com o aviso', () => comToken(async () => {
+  const enviados = [], res = fakeRes();
+  await processar(req(ok), res, { sendMail: async (m) => enviados.push(m) }, notion(false));
+  assert.equal(res.code, 200);
+  assert.match(enviados[0].text, /não entrou no Notion/);
+}));
+test('e-mail falhou: vale se o negócio foi criado, erro se não', () => comToken(async () => {
+  const falha = { sendMail: async () => { throw new Error('smtp'); } };
+  const a = fakeRes(), b = fakeRes();
+  await processar(req(ok), a, falha, notion(true));
+  await processar(req(ok), b, falha, notion(false));
+  assert.deepEqual([a.code, b.code], [200, 502]);
+}));
+test('todo artigo está no mapa do site', () => {
+  const mapa = readFileSync('public/sitemap.xml', 'utf8');
+  for (const nome of readdirSync('artigos')) assert.ok(mapa.includes(`/artigos/${nome}/`), nome);
 });
