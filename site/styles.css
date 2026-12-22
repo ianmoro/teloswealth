@@ -15,7 +15,7 @@
   transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out);
 }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
-.btn--primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
 .btn--secondary { background: transparent; color: var(--color-accent); }
 .btn--secondary:hover { background: color-mix(in oklab, var(--color-accent) 12%, transparent); }
 /* over the hero video the sky can be pale: the nav action and the hero's second action sit on a light green tint */
@@ -93,11 +93,10 @@ a:not(.btn):hover { text-decoration-thickness: 2px; }
 /* the method: a real ordered list, numerals drawn by counter */
 .steps { counter-reset: step; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); margin: 0; padding: 0; list-style: none; }
 .steps li { counter-increment: step; display: grid; gap: var(--space-sm); align-content: start; padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-muted); }
-.steps li { grid-row: span 4; grid-template-rows: subgrid; }
+.steps li { grid-row: span 3; grid-template-rows: subgrid; }
 .steps li::before { content: counter(step); font: var(--display-weight) var(--text-display-s)/1 var(--font-display); color: var(--color-accent); font-variant-numeric: lining-nums; margin-bottom: var(--space-md); }
 .steps h3 { font-size: var(--text-xl); }
 .steps p { color: var(--color-ink-2); max-width: 45ch; }
-.steps li p.steps__itens { margin-top: var(--space-xs); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); font-weight: 600; color: inherit; }
 
 /* the six fronts: the figure beside a field-guide index */
 .frentes { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
@@ -160,14 +159,13 @@ a:not(.btn):hover { text-decoration-thickness: 2px; }
 .curva__fases li + li { padding-left: var(--space-lg); border-left: var(--rule-hair) dashed var(--color-rule); }
 .curva__fases h3 { font-size: var(--text-title); }
 .curva__fases p { color: var(--on-cream-muted); }
-.curva__aviso { font-size: var(--text-xs); color: var(--on-cream-muted); }
 .curva.is-drawing .curva__ponto { display: block; }
 .curva.is-drawing .curva__marco:not(.is-on) { opacity: 0; transform: translateY(8px); }
 .curva.is-drawing .curva__fases li:not(.is-on) { opacity: 0.3; }
 
 /* the priority matrix: impact against effort, the fronts placed as an example */
 .matriz { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-3xl); align-items: center; --on-cream-muted: color-mix(in oklab, var(--color-paper) 70%, var(--color-ink)); }
-.matriz__fig { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "y plot" "o x" ". cap"; gap: var(--space-sm) var(--space-md); }
+.matriz__fig { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "y plot" "o x"; gap: var(--space-sm) var(--space-md); }
 .matriz__plot { grid-area: plot; position: relative; aspect-ratio: 4 / 3; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); border: var(--rule-hair) solid var(--color-rule); }
 .matriz__quad { display: flex; padding: var(--space-md); font-size: var(--text-sm); font-weight: 500; color: var(--on-cream-muted); }
 .matriz__quad:nth-child(odd) { border-right: var(--rule-hair) solid var(--color-rule); }
@@ -187,7 +185,6 @@ a:not(.btn):hover { text-decoration-thickness: 2px; }
 /* atravessa as duas colunas para não alargar a coluna do eixo y (no celular espremia o gráfico) */
 .matriz__origem { grid-row: 2; grid-column: 1 / -1; justify-self: start; align-self: start; font-size: var(--text-sm); font-weight: 700; line-height: 1.2; color: var(--color-paper); }
 .matriz__eixo-nome { font-weight: 700; color: var(--color-paper); }
-.matriz__fig .note { grid-area: cap; margin-top: 0; }
 .matriz__pontos { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
 .ponto, .matriz__n {
   display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--color-accent-deep);
@@ -205,7 +202,6 @@ a:not(.btn):hover { text-decoration-thickness: 2px; }
 .matriz__cta { margin-top: var(--space-xl); }
 .matriz .is-on.ponto, .matriz .is-on .matriz__n { background: var(--color-accent-deep); color: var(--color-ink); }
 .matriz.has-on [data-n]:not(.is-on) { opacity: 0.35; }
-.note { margin-top: var(--space-md); font-size: var(--text-sm); color: color-mix(in oklab, var(--color-paper) 70%, var(--color-ink)); }
 
 /* the pillars: the section holds still and the four cards slide past, left, as the page scrolls */
 .hslide { padding-block: var(--section-gap); }
@@ -391,7 +387,7 @@ a:not(.btn):hover { text-decoration-thickness: 2px; }
   .steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
   /* nove etapas empilhadas: número e título na mesma linha para a lista não ficar enorme no celular */
   .steps li { grid-row: auto; grid-template-rows: none; grid-template-columns: 2.5ch minmax(0, 1fr); column-gap: var(--space-sm); padding-top: var(--space-md); }
-  .steps li::before { grid-row: span 3; font-size: var(--text-2xl); margin-bottom: 0; }
+  .steps li::before { grid-row: span 2; font-size: var(--text-2xl); margin-bottom: 0; }
   .steps h3 { font-size: var(--text-xl); }
   .frentes, .artigos, .footer__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .footer__docs { justify-self: start; text-align: left; }

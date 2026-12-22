@@ -22,9 +22,9 @@
 .artigo-grafico text { fill: var(--on-cream-muted); }
 .artigo-grafico .nome { fill: var(--color-paper); font-weight: 700; }
 .artigo-grafico .grade { stroke: var(--color-rule); }
-.artigo-grafico .linha { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.artigo-grafico .linha { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .artigo-grafico .a { stroke: var(--color-paper); }
-.artigo-grafico .b { stroke: var(--color-accent-deep); }
+.artigo-grafico .b { stroke: var(--color-muted); }
 .artigo-fim { display: grid; gap: var(--space-2xl); padding-block: calc(var(--section-gap-s) + var(--radius-band)) var(--section-gap-s); }
 .artigo-convite { display: grid; gap: var(--space-lg); justify-items: start; }
 .artigo-convite h2 { font-size: var(--text-2xl); line-height: 1.2; }

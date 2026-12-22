@@ -9,11 +9,12 @@
   --color-error: oklch(72% 0.15 27); --color-success: oklch(76% 0.13 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(24% 0.052 158); --color-paper-2: oklch(19.5% 0.045 158); --color-paper-3: oklch(29.5% 0.05 158);
-  --color-ink: oklch(93% 0.022 88); --color-ink-2: oklch(81% 0.035 150); --color-muted: oklch(69% 0.045 150);
-  --color-rule: oklch(35% 0.05 158);
-  --color-sheet: oklch(97.5% 0.012 88);
-  --color-accent: oklch(73% 0.08 80); --color-accent-2: oklch(82% 0.075 84); --color-accent-deep: oklch(48% 0.085 70); --color-accent-ink: oklch(22% 0.05 158); --color-focus: oklch(82% 0.075 84);
+  /* paleta do PDF de identidade visual (Charcoal Terroso) */
+  --color-paper: #1C1F1A; --color-paper-2: #262A22; --color-paper-3: #262A22;
+  --color-ink: #F6F4EF; --color-ink-2: #DDDACD; --color-muted: #B0A87E;
+  --color-rule: #4B4A36;
+  --color-sheet: #FFFFFF;
+  --color-accent: #C6A664; --color-accent-2: #C6A664; --color-accent-deep: #4B4A36; --color-accent-ink: #1C1F1A; --color-focus: #C6A664;
   --font-display: "Prata", Georgia, serif; --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
   --radius-card: 0; --radius-pill: 999px; --radius-band: clamp(28px, 6vw, 96px); --rule-hair: 1px;
