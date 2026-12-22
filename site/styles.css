@@ -333,28 +333,6 @@ a:not(.btn):hover { text-decoration-thickness: 2px; }
 .person__cargo { font-weight: 600; color: var(--color-ink); }
 .person__bio a { justify-self: start; color: var(--color-ink); font-size: var(--text-sm); font-weight: 500; }
 .band--cream .team { border-top-color: var(--color-accent-deep); }
-/* carrossel do time (pedido do Ian para comparar com a lista; ?time=lista mostra a versão anterior) */
-#time .head:has(.team__setas) { display: flex; justify-content: space-between; align-items: end; gap: var(--space-lg); }
-.team__setas { display: flex; gap: var(--space-sm); flex-shrink: 0; }
-#time:has(.team:not(.team--carrossel)) .team__setas { display: none; }
-.team__seta { position: relative; width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--color-accent-deep); background: transparent; color: inherit; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out); }
-.team__seta::before { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; translate: -65% -50%; rotate: 45deg; }
-.team__seta--ant::before { translate: -35% -50%; rotate: -135deg; }
-.team__seta:hover:not(:disabled) { background: color-mix(in oklab, var(--color-accent-deep) 14%, transparent); }
-.team__seta:focus-visible { outline: 2px solid var(--color-accent-deep); outline-offset: 2px; }
-.team__seta:disabled { opacity: 0.35; cursor: default; }
-.team--carrossel { display: flex; gap: var(--gap-columns); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; border-top: 0; padding-block: var(--space-2xs); }
-.team--carrossel::-webkit-scrollbar { display: none; }
-.team--carrossel .team__col { display: contents; }
-.team--carrossel .person { flex: 0 0 calc((100% - 3 * var(--gap-columns)) / 4); scroll-snap-align: start; }
-.band--cream .team--carrossel .person { box-shadow: none; }
-.band--cream .team--carrossel .person::before { inset: 0; }
-.team--carrossel .person summary { grid-template-columns: minmax(0, 1fr) 24px; row-gap: var(--space-md); padding: var(--space-md); }
-.team--carrossel .person__photo { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 1; border-radius: calc(var(--radius-band) / 4); }
-.team--carrossel .person__bio { padding: 0 var(--space-md) var(--space-lg); }
-@media (max-width: 70rem) { .team--carrossel .person { flex-basis: calc((100% - 2 * var(--gap-columns)) / 3); } }
-@media (max-width: 60rem) { .team--carrossel .person { flex-basis: calc((100% - var(--gap-columns)) / 2); } }
-@media (max-width: 40rem) { .team--carrossel .person { flex-basis: 82%; } }
 .band--cream .person { position: relative; isolation: isolate; transition: color 450ms var(--ease-out); }
 .band--cream .person { border-bottom-color: transparent; box-shadow: 0 var(--rule-hair) 0 var(--color-rule); }
 .band--cream .person::before { content: ""; position: absolute; inset: var(--space-2xs) calc(-1 * var(--space-md)); z-index: -1; border-radius: calc(var(--radius-band) / 4); background: var(--color-paper); opacity: 0; transition: opacity 450ms var(--ease-out); }
