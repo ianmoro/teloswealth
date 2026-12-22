@@ -15,9 +15,9 @@
   --color-rule: #4B4A36;
   --color-sheet: #FFFFFF;
   --color-accent: #C6A664; --color-accent-2: #C6A664; --color-accent-deep: #4B4A36; --color-accent-ink: #1C1F1A; --color-focus: #C6A664;
-  --font-display: "Prata", Georgia, serif; --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Newsreader", Georgia, serif; --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
   --radius-card: 0; --radius-pill: 999px; --radius-band: clamp(28px, 6vw, 96px); --rule-hair: 1px;
   --shadow-card: none;
-  --tracking-display: -0.005em; --display-weight: 400;
+  --tracking-display: -0.005em; --display-weight: 500;
 }

@@ -16,8 +16,8 @@
 }
 .btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
 .btn--primary:hover { background: var(--color-ink-2); border-color: var(--color-ink-2); }
-.btn--secondary { background: transparent; color: var(--color-accent); }
-.btn--secondary:hover { background: color-mix(in oklab, var(--color-accent) 12%, transparent); }
+.btn--secondary { background: transparent; border-color: var(--color-ink); color: var(--color-ink); }
+.btn--secondary:hover { background: color-mix(in oklab, var(--color-ink) 12%, transparent); }
 /* over the hero video the sky can be pale: the nav action and the hero's second action sit on a light green tint */
 .nav:not(.is-glass) .btn--secondary, .hero .actions .btn--secondary { background: color-mix(in oklab, var(--color-paper) 55%, transparent); }
 .nav:not(.is-glass) .btn--secondary:hover, .hero .actions .btn--secondary:hover { background: color-mix(in oklab, var(--color-paper) 80%, transparent); }
