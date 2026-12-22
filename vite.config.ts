@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -24,4 +25,6 @@ const contatoLocal: Plugin = {
 export default defineConfig({
   plugins: [react(), contatoLocal],
   assetsInclude: ['**/*.mp4'],
+  // cada pasta em artigos/ é uma página: /artigos/<pasta>/
+  build: { rollupOptions: { input: ['index.html', ...readdirSync('artigos').map((nome) => `artigos/${nome}/index.html`)] } },
 })
