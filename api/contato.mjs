@@ -85,8 +85,11 @@ export async function criarNegocio(d, token, fetchImpl = fetch) {
       ].map(paragrafo),
     }),
   });
-  // só o código do erro: a resposta do Notion pode repetir dados do pedido no log
-  if (!r.ok) throw new Error(`Notion ${r.status}`);
+  if (!r.ok) {
+    // a explicação só no 404, que cita o ID não encontrado; nos outros erros ela pode repetir dados do pedido no log
+    const erro = await r.json().catch(() => ({}));
+    throw new Error(`Notion ${r.status} ${erro.code ?? ''} ${r.status === 404 ? erro.message ?? '' : ''}`.trim());
+  }
   return (await r.json()).url;
 }
 

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
-import { validar, processar } from '../api/contato.mjs';
+import { validar, processar, criarNegocio } from '../api/contato.mjs';
 
 const ok = { nome: 'Maria Teste', email: 'maria@exemplo.com', telefone: '(11) 98765-4321', faixa: '1 a 5 milhões', mensagem: 'Oi', consentimento: true };
 
@@ -82,4 +82,10 @@ test('e-mail falhou: vale se o negócio foi criado, erro se não', () => comToke
 test('todo artigo está no mapa do site', () => {
   const mapa = readFileSync('public/sitemap.xml', 'utf8');
   for (const nome of readdirSync('artigos')) assert.ok(mapa.includes(`/artigos/${nome}/`), nome);
+});
+test('erro do Notion: explica o 404 e não repete dados do pedido nos outros', async () => {
+  const { dados } = validar(ok);
+  const resposta = (status, code, message) => async () => ({ ok: false, status, json: async () => ({ code, message }) });
+  await assert.rejects(criarNegocio(dados, 't', resposta(404, 'object_not_found', 'Could not find X')), { message: 'Notion 404 object_not_found Could not find X' });
+  await assert.rejects(criarNegocio(dados, 't', resposta(400, 'validation_error', 'maria@exemplo.com')), { message: 'Notion 400 validation_error' });
 });
