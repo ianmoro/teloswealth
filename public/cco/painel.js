@@ -32,6 +32,7 @@ const ehAberto = r => Number(r.aberto) === 1;
 /* Regra única de ponderação: resgate em aberto conta pelo valor cheio, sem olhar a temperatura. */
 const pondDe = r => r.linha === 'Saída' ? num(r.valor) : num(r.valor) * PROB(r.etapa, r.temperatura);
 const isCap = r => r.linha === 'Captação', isRec = r => r.linha === 'Receita', isSai = r => r.linha === 'Saída';
+const isContratado = r => isCap(r) && r.etapa === 'Contrato assinado'; // assinou, mas o dinheiro ainda não chegou
 
 /* ===== Período ===== */
 const pad2 = n => String(n).padStart(2, '0');
@@ -89,7 +90,7 @@ dash.calc('ritmo_bp', {
 dash.calc('c_kpis', {
   inputs: ['negocios_vivo'],
   title: 'Números do Resumo no período',
-  description: 'Por banker, no período do filtro. Em aberto conta pela previsão de fechamento (atrasados no mês atual); realizado pela data de conclusão. Captação esperada e receita esperada são ponderadas pela Temperatura. Resgates em risco contam pelo valor cheio. Captação na mesa é todo o pipeline de captação em aberto, de qualquer data.',
+  description: 'Por banker, no período do filtro. Em aberto conta pela previsão de fechamento (atrasados no mês atual); realizado pela data de conclusão. Captação esperada e receita esperada são ponderadas pela Temperatura. Resgates em risco contam pelo valor cheio. Captação na mesa é todo o pipeline de captação em aberto, de qualquer data. Contratado, a receber é a parte dela na etapa Contrato assinado, pelo valor cheio.',
   fn: (negocios_vivo) => {
     const P = PER(), hoje = hojeISO();
     return ['Todos', ...BANKERS].map(b => {
@@ -99,6 +100,7 @@ dash.calc('c_kpis', {
         captado: Math.round(soma(l.filter(r => r.etapa === 'Ganho' && isCap(r) && fechadoNoPer(r, P)), 'valor')),
         receita_esperada: Math.round(soma(abP.filter(isRec), pondDe)), receita_esperada_bruta: Math.round(soma(abP.filter(isRec), 'valor')),
         cap_mesa: Math.round(soma(ab.filter(isCap), pondDe)), cap_mesa_bruta: Math.round(soma(ab.filter(isCap), 'valor')),
+        contratado: Math.round(soma(ab.filter(isContratado), 'valor')), contratado_n: ab.filter(isContratado).length,
         resg_risco: Math.round(soma(abP.filter(isSai), 'valor')),
         abertos: abP.length, vencidas: abP.filter(r => r.previsao && r.previsao < hoje).length};
     });
@@ -742,13 +744,14 @@ const POP_RESUMO = {
   res_captado: {t: 'Captado', f: r => r.etapa === 'Ganho' && isCap(r) && fechadoNoPer(r, PER()), nota: 'Conta nova, Aporte adicional e Previdência ganhos com conclusão no período.'},
   res_recesp: {t: 'Receita esperada', f: r => ehAberto(r) && isRec(r) && abertoNoPer(r, PER()), pond: true, nota: 'Receita em aberto com previsão no período, ponderada pela Temperatura.'},
   res_mesa: {t: 'Captação na mesa', f: r => ehAberto(r) && isCap(r), pond: true, nota: 'Todo o pipeline de captação em aberto, de qualquer data: este número não segue o filtro de período.'},
+  res_contr: {t: 'Contratado, a receber', f: r => ehAberto(r) && isContratado(r), pond: true, nota: 'Captação na etapa Contrato assinado: o cliente assinou, mas o dinheiro ainda não está na Telos. Valor cheio, de qualquer data: não segue o filtro de período.'},
   res_resg: {t: 'Resgates em risco', f: r => ehAberto(r) && isSai(r) && abertoNoPer(r, PER()), nota: 'Resgates em aberto com previsão no período, pelo valor cheio.'},
   res_abertos: {t: 'Negócios em aberto', f: r => ehAberto(r) && abertoNoPer(r, PER()), pond: true, nota: 'Todos os negócios em aberto com previsão no período. Ponderado de resgate = valor cheio.'}
 };
 function abrirResumo(card) {
   const M = POP_RESUMO[card.dataset.pop]; if (!M) return;
   const rows = vivoOk().filter(r => doAtual(r) && M.f(r)).map(linhaVivo);
-  abrirModal({fonte: 'negocios_vivo', titulo: M.t + ' · ' + (card.dataset.pop === 'res_mesa' ? 'todas as datas' : perLabel(PER())) + (atual() === 'Todos' ? '' : ' · ' + atual()), nota: M.nota, rows,
+  abrirModal({fonte: 'negocios_vivo', titulo: M.t + ' · ' + (card.dataset.pop === 'res_mesa' || card.dataset.pop === 'res_contr' ? 'todas as datas' : perLabel(PER())) + (atual() === 'Todos' ? '' : ' · ' + atual()), nota: M.nota, rows,
     cols: [COLS.negocio, COLS.banker, COLS.cliente, COLS.cat('Tipo'), COLS.detalhe, COLS.valor, ...(M.pond ? [COLS.pond] : [])], catF: 'categoria', catT: 'Tipo',
     sort: M.pond ? 'ponderado' : 'valor', ancora: card, vazio: vazioCarregando('negocios_vivo')});
 }
